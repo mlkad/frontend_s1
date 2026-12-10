@@ -1,0 +1,167 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+  padding: 20px 14px 14px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+
+.brand-mark i {
+  width: 5px;
+  border-radius: 2px;
+}
+
+.brand-mark i:nth-child(1) {
+  height: 10px;
+  background: var(--status-todo);
+}
+
+.brand-mark i:nth-child(2) {
+  height: 15px;
+  background: var(--status-progress);
+}
+
+.brand-mark i:nth-child(3) {
+  height: 20px;
+  background: var(--status-done);
+}
+
+.nav {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--r-control);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.nav__link svg {
+  color: var(--muted);
+  flex: none;
+}
+
+.nav__link .count {
+  margin-left: auto;
+}
+
+.nav__link:hover {
+  background: var(--sunken);
+  color: var(--ink);
+}
+
+.nav__link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav__link.is-active svg {
+  color: var(--accent);
+}
+
+.nav__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav__meta {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.nav__skeleton {
+  padding: 11px 10px;
+}
+
+.sidebar__section {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sidebar__label {
+  padding: 0 10px 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.project-swatch {
+  flex: none;
+  border-radius: 3px;
+}
+
+.sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar__me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 6px;
+  border-radius: var(--r-control);
+}
+
+.sidebar__me:hover {
+  background: var(--sunken);
+}
+
+.sidebar__me > span {
+  display: grid;
+  min-width: 0;
+}
+
+.sidebar__name {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__role {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
