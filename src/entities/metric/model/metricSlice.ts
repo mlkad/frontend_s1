@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { toErrorMessage } from '@/shared/api'
 import { createAppAsyncThunk, sessionCleared, type RequestStatus } from '@/shared/lib/store'
-import { analyticsApi } from '../api/analyticsApi'
+import { analyticsApi } from '../api/metricApi'
 import type { AnalyticsSummary } from './types'
 
 interface AnalyticsState {
@@ -15,7 +15,7 @@ interface AnalyticsState {
 const initialState: AnalyticsState = { summary: null, status: 'idle', error: null, stale: false, updatedAt: null }
 
 export const fetchAnalytics = createAppAsyncThunk(
-  'analytics/fetchSummary',
+  'metric/fetchSummary',
   async (_: void, { extra, rejectWithValue }) => {
     try {
       return await analyticsApi.summary(extra.http)
@@ -24,12 +24,12 @@ export const fetchAnalytics = createAppAsyncThunk(
     }
   },
   {
-    condition: (_, { getState }) => (getState() as { analytics: AnalyticsState }).analytics.status !== 'loading',
+    condition: (_, { getState }) => (getState() as { metric: AnalyticsState }).metric.status !== 'loading',
   },
 )
 
 export const analyticsSlice = createSlice({
-  name: 'analytics',
+  name: 'metric',
   initialState,
   reducers: {
     analyticsInvalidated(state) {

@@ -26,7 +26,7 @@ const EMPTY_HINT: Record<TaskStatus, string> = {
 export function TaskBoard({ projectId }: { projectId: string }) {
   const { status, error, reload } = useProjectTasks(projectId)
   const filterState = useTaskFilter()
-  const selectBoard = useMemo(makeSelectBoard, [])
+  const selectBoard = useMemo(() => makeSelectBoard(), [])
   const columns = useSelector((root: TaskRootState) => selectBoard(root, projectId, filterState.filter))
   const { draggingId, overColumn, draggableProps, dropZoneProps } = useTaskDnd()
   const [createIn, setCreateIn] = useState<TaskStatus | null>(null)

@@ -1,1 +1,2 @@
-export { ThemeProvider, useTheme, type Theme } from './ThemeContext'
+export { ThemeProvider } from './ThemeContext'
+export { useTheme, type Theme } from './context'

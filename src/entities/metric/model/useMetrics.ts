@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { useAppDispatch } from '@/shared/lib/store'
-import { fetchAnalytics, selectAnalytics } from './analyticsSlice'
+import { fetchAnalytics, selectAnalytics } from './metricSlice'
 
 export function useAnalytics() {
   const dispatch = useAppDispatch()

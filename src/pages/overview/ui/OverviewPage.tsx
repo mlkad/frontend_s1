@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useSelector } from 'react-redux'
 import { useDocumentTitle } from '@/shared/lib/hooks'
 import { PageHeader } from '@/shared/ui'
@@ -14,7 +15,7 @@ function greeting(hour: number) {
 export default function OverviewPage() {
   useDocumentTitle('Overview')
   const user = useSelector(selectUser)
-  const now = new Date()
+  const [now] = useState(() => new Date())
   const firstName = user?.name.split(' ')[0] ?? ''
   return (
     <>
