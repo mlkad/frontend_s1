@@ -163,5 +163,5 @@ React 19, TypeScript, Redux Toolkit, React Redux, React Router, Recharts, Lucide
 
 ## Documentation
 
-- [Technical report](docs/REPORT.md): architecture decisions, scalability analysis, comparison with alternatives
+- Technical report: [Markdown](docs/REPORT.md) or [PDF, 7 pages](docs/TaskFlow_Report.pdf). Architecture decisions, scalability analysis, comparison with alternatives
 - [docs/architecture-layers.png](docs/architecture-layers.png), [docs/architecture-flow.png](docs/architecture-flow.png): diagrams
