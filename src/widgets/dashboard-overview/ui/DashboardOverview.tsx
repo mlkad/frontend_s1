@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { formatDate, isOverdue, relativeTime } from '@/shared/lib/format'
+import { describeDue, isOverdue, relativeTime } from '@/shared/lib/format'
 import { AsyncView, EmptyState, Panel, Skeleton } from '@/shared/ui'
 import { useAnalytics, type AnalyticsSummary } from '@/entities/metric'
 import { ProjectProgress, ProjectSwatch, useProjects, type Project } from '@/entities/project'
@@ -61,14 +61,14 @@ function Headline({ summary }: { summary: AnalyticsSummary }) {
   const doneThisWeek = summary.lastSevenDays.reduce((sum, d) => sum + d.completed, 0)
   return (
     <p className="headline">
-      <span className="headline__num tabular">{open}</span> open tasks,{' '}
-      <span className="headline__num headline__num--progress tabular">{summary.totals.inProgress}</span> in progress
+      <span className="headline__num">{open}</span> open tasks,{' '}
+      <span className="headline__num headline__num--progress">{summary.totals.inProgress}</span> in progress
       {summary.totals.overdue > 0 && (
         <>
-          , <span className="headline__num headline__num--danger tabular">{summary.totals.overdue}</span> overdue
+          , <span className="headline__num headline__num--danger">{summary.totals.overdue}</span> overdue
         </>
       )}
-      . <span className="headline__num headline__num--done tabular">{doneThisWeek}</span> finished this week.
+      . <span className="headline__num headline__num--done">{doneThisWeek}</span> finished this week.
     </p>
   )
 }
@@ -95,7 +95,7 @@ function StatusBreakdown({ summary }: { summary: AnalyticsSummary }) {
             </dt>
             <dd className="tabular">
               {r.value}
-              <span className="muted"> · {Math.round((r.value / total) * 100)}%</span>
+              <span className="muted breakdown__pct">{Math.round((r.value / total) * 100)}%</span>
             </dd>
           </div>
         ))}
@@ -125,7 +125,7 @@ function DueSoon({ summary, projects }: { summary: AnalyticsSummary; projects: P
               </span>
               <PriorityMark priority={task.priority} />
               <span className={overdue ? 'due-list__date is-overdue' : 'due-list__date'}>
-                {task.dueDate && (overdue ? `Overdue, ${formatDate(task.dueDate)}` : formatDate(task.dueDate))}
+                {task.dueDate && describeDue(task.dueDate, overdue)}
               </span>
             </Link>
           </li>

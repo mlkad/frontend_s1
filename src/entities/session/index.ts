@@ -7,4 +7,5 @@ export {
   selectUser,
   selectIsAuthenticated,
   selectSessionInitialized,
+  selectRestoreError,
 } from './model/sessionSlice'

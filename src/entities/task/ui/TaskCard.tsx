@@ -1,6 +1,7 @@
+import './TaskCard.css'
 import type { HTMLAttributes, ReactNode } from 'react'
 import { CalendarDays } from 'lucide-react'
-import { cn, formatDate, isOverdue } from '@/shared/lib/format'
+import { cn, describeDue, isOverdue } from '@/shared/lib/format'
 import { Avatar } from '@/shared/ui'
 import { PRIORITY_LABEL } from '../config/statuses'
 import type { Task } from '../model/types'
@@ -28,7 +29,7 @@ export function TaskCard({ task, actions, pending, className, ...rest }: TaskCar
         {task.dueDate ? (
           <span className={cn('due', overdue && 'due--overdue')}>
             <CalendarDays size={14} aria-hidden />
-            {overdue ? `Overdue, ${formatDate(task.dueDate)}` : formatDate(task.dueDate)}
+            {describeDue(task.dueDate, overdue)}
           </span>
         ) : (
           <span className="due due--none">No due date</span>

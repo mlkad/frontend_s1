@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import { toErrorMessage } from '@/shared/api'
+import { HttpError, toErrorMessage } from '@/shared/api'
 import { tokenStorage } from '@/shared/lib/storage'
 import { createAppAsyncThunk, sessionCleared } from '@/shared/lib/store'
 import { sessionApi } from '../api/sessionApi'
@@ -8,19 +8,24 @@ import type { User } from './types'
 export interface SessionState {
   user: User | null
   initialized: boolean
+  restoreError: string | null
 }
 
-const initialState: SessionState = { user: null, initialized: false }
+const initialState: SessionState = { user: null, initialized: false, restoreError: null }
 
-export const restoreSession = createAppAsyncThunk('session/restore', async (_: void, { extra, rejectWithValue }) => {
+export const restoreSession = createAppAsyncThunk<User | null, void, { rejectValue: { message: string; unauthorized: boolean } }>(
+  'session/restore',
+  async (_, { extra, rejectWithValue }) => {
   if (!tokenStorage.get()) return null
   try {
     return await sessionApi.me(extra.http)
   } catch (error) {
-    tokenStorage.clear()
-    return rejectWithValue(toErrorMessage(error))
+    const unauthorized = error instanceof HttpError && error.status === 401
+    if (unauthorized) tokenStorage.clear()
+    return rejectWithValue({ message: toErrorMessage(error), unauthorized })
   }
-})
+  },
+)
 
 export const sessionSlice = createSlice({
   name: 'session',
@@ -29,26 +34,35 @@ export const sessionSlice = createSlice({
     userReceived(state, action: PayloadAction<User>) {
       state.user = action.payload
       state.initialized = true
+      state.restoreError = null
     },
   },
   extraReducers: (builder) => {
     builder
+      .addCase(restoreSession.pending, (state) => {
+        state.restoreError = null
+      })
       .addCase(restoreSession.fulfilled, (state, action) => {
         state.user = action.payload
         state.initialized = true
       })
-      .addCase(restoreSession.rejected, (state) => {
+      .addCase(restoreSession.rejected, (state, action) => {
         state.user = null
-        state.initialized = true
+        if (action.payload?.unauthorized === false) {
+          state.restoreError = action.payload.message
+        } else {
+          state.initialized = true
+        }
       })
-      .addCase(sessionCleared, () => ({ user: null, initialized: true }))
+      .addCase(sessionCleared, () => ({ user: null, initialized: true, restoreError: null }))
   },
   selectors: {
     selectUser: (state) => state.user,
     selectIsAuthenticated: (state) => state.user !== null,
     selectSessionInitialized: (state) => state.initialized,
+    selectRestoreError: (state) => state.restoreError,
   },
 })
 
 export const { userReceived } = sessionSlice.actions
-export const { selectUser, selectIsAuthenticated, selectSessionInitialized } = sessionSlice.selectors
+export const { selectUser, selectIsAuthenticated, selectSessionInitialized, selectRestoreError } = sessionSlice.selectors

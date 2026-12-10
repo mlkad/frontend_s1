@@ -1,3 +1,4 @@
+import './MoveTaskMenu.css'
 import { ArrowRightLeft } from 'lucide-react'
 import { useAppDispatch } from '@/shared/lib/store'
 import { TASK_STATUSES, type Task, type TaskStatus } from '@/entities/task'

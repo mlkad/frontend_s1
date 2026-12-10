@@ -14,7 +14,7 @@ export default function SettingsPage() {
           <div className="settings__row">
             <div>
               <p className="field__label">Theme</p>
-              <p className="field__hint">Dark theme is easier on the eyes in the evening.</p>
+              <p className="field__hint">Applies to every page in this browser.</p>
             </div>
             <ThemeSwitcher />
           </div>

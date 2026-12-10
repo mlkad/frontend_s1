@@ -1,3 +1,4 @@
+import './TaskFilterBar.css'
 import { Search, X } from 'lucide-react'
 import { IconButton, Segmented } from '@/shared/ui'
 import type { TaskPriority } from '@/entities/task'

@@ -1,3 +1,4 @@
+import './NotificationItem.css'
 import type { ReactNode } from 'react'
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react'
 import { cn, relativeTime } from '@/shared/lib/format'

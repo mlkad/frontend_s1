@@ -185,3 +185,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+.centered {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}

@@ -28,7 +28,7 @@ export function createMockHttpClient({ handler, getToken }: MockClientOptions): 
     await sleep(latencyMs * (0.6 + Math.random() * 0.8))
 
     if (Math.random() < failureRate) {
-      throw new HttpError(503, `Service unavailable (simulated) — ${method} ${path}`)
+      throw new HttpError(503, 'The server is temporarily unavailable (simulated). Try again in a moment.')
     }
 
     const response = handler({

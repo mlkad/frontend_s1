@@ -118,11 +118,6 @@
   color: var(--muted);
 }
 
-.project-swatch {
-  flex: none;
-  border-radius: 3px;
-}
-
 .sidebar__user {
   display: flex;
   align-items: center;

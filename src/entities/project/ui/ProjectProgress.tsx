@@ -1,3 +1,4 @@
+import './ProjectProgress.css'
 import type { Project } from '../model/types'
 
 export function ProjectProgress({ project, showLabel = true }: { project: Project; showLabel?: boolean }) {

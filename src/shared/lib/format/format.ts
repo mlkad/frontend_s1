@@ -18,3 +18,18 @@ export function isOverdue(dueDate: string | null, done: boolean, now: number = D
   if (!dueDate || done) return false
   return new Date(dueDate).getTime() < now
 }
+
+export function formatDueDate(iso: string, now: Date = new Date()): string {
+  const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+  const diff = Math.round((day(new Date(iso)) - day(now)) / 86_400_000)
+  if (diff === 0) return 'Today'
+  if (diff === 1) return 'Tomorrow'
+  if (diff === -1) return 'Yesterday'
+  return formatDate(iso)
+}
+
+export function describeDue(iso: string, overdue: boolean, now: Date = new Date()): string {
+  const label = formatDueDate(iso, now)
+  if (!overdue) return label
+  return ['Today', 'Yesterday'].includes(label) ? `Was due ${label.toLowerCase()}` : `Was due on ${label}`
+}

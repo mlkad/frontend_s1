@@ -9,7 +9,7 @@ export function ToastsSwitch() {
   return (
     <Switch
       label="Pop-up alerts"
-      description="Show a short alert in the corner when a task is created, completed or a request fails. Everything still goes to the inbox."
+      description="Show a short alert in the corner when you create or finish a task. Errors are always shown."
       checked={enabled}
       onChange={(checked) => dispatch(preferencesChanged({ toastsEnabled: checked }))}
     />
