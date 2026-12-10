@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 import { useAppDispatch } from '@/shared/lib/store'
 import { Button, Field } from '@/shared/ui'
-import { preferencesChanged, selectPreferences } from '@/entities/preferences'
+import { preferencesChanged, selectPreferences } from '@/entities/preference'
 
 export function NetworkSimulationForm() {
   const dispatch = useAppDispatch()

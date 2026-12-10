@@ -1,4 +1,4 @@
-import type { Task, TaskStatus } from '@/entities/task/@x/analytics'
+import type { Task, TaskStatus } from '@/entities/task/@x/metric'
 
 export interface DailyCompletion {
   date: string

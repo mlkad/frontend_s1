@@ -1,5 +1,5 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import type { DailyCompletion } from '@/entities/analytics'
+import type { DailyCompletion } from '@/entities/metric'
 
 const weekday = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { weekday: 'short' })
 

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { formatDate, isOverdue, relativeTime } from '@/shared/lib/format'
 import { AsyncView, EmptyState, Panel, Skeleton } from '@/shared/ui'
-import { useAnalytics, type AnalyticsSummary } from '@/entities/analytics'
+import { useAnalytics, type AnalyticsSummary } from '@/entities/metric'
 import { ProjectProgress, ProjectSwatch, useProjects, type Project } from '@/entities/project'
 import { PriorityMark } from '@/entities/task'
 import { WeekChart } from './WeekChart'

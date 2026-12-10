@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 import { useAppDispatch } from '@/shared/lib/store'
 import { Switch } from '@/shared/ui'
-import { preferencesChanged, selectToastsEnabled } from '@/entities/preferences'
+import { preferencesChanged, selectToastsEnabled } from '@/entities/preference'
 
 export function ToastsSwitch() {
   const dispatch = useAppDispatch()
